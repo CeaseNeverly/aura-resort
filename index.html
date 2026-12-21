@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura Resort — семейный курорт в Приморье</title>
+<meta name="description" content="Учебный проект курорта на побережье Приморья. Коттеджи, аквапарк, пляж и ночной клуб 18+.">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header id="top">
+<div id="sky"></div>
+<div class="bar wrap">
+<a href="#top" class="logo" aria-label="Aura Resort">
+<svg width="64" height="48" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 28a22 22 0 0 1 44 0M16 27a16 16 0 0 1 32 0M22 26a10 10 0 0 1 20 0M2 32Q17 26 32 32T62 32M7 37Q17 32 32 37T57 37M15 42Q22 39 32 42T49 42"/></svg>
+<span>AURA<small>RESORT</small></span></a>
+<nav id="menu"><a href="#stay">Домики</a><a href="#water">Аквапарк</a><a href="#club">Клуб 18+</a><a href="#map">Карта</a><a href="#rates">Цены</a></nav>
+<div class="switch"><button id="day" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>День</button><button id="night" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>Ночь</button></div>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">☰</button></div>
+<div class="intro wrap"><div id="copy"></div>
+<div class="slides"><span id="counter"></span><button aria-label="Предыдущий кадр" id="prev">←</button><button aria-label="Следующий кадр" id="next">→</button></div></div>
+<div class="booking wrap">
+<label>Формат отдыха<select id="type"><option value="stay">С проживанием</option><option value="visit">На один день</option><option value="party">Клуб 18+</option></select></label>
+<label><span id="dateText">Заезд</span><input type="date" id="start" required></label>
+<label id="leave">Выезд<input type="date" id="end" required></label>
+<button id="guests">Гости<strong id="count"></strong></button>
+<button class="cta" id="plan">Рассчитать <span>↗</span></button></div>
+</header>
+<main class="wrap">
+<section id="explore"><p class="tag">Территория курорта</p><h2>Отдых в своём ритме</h2><div class="cards" id="cards"></div></section>
+<section id="map"><p class="tag">Генеральный план</p><h2>Карта курорта</h2>
+<div class="map"><img src="images/map.jpg" alt="В центре аквапарк, по обе стороны от него коттеджи"><div id="pins"></div></div>
+<div id="places"></div><p id="place" aria-live="polite"></p></section>
+<section id="rates"><p class="tag">Планирование поездки</p><h2>Стоимость отдыха</h2>
+<details open><summary>Коттедж с завтраком <strong>19 900 ₽ / ночь</strong></summary>До шести гостей в одном доме. В стоимость входят завтраки, аквапарк, сауны, пляж с шезлонгами, спортивные площадки, парковка и вход в клуб для совершеннолетних. Обед, ужин, доставка и напитки в баре оплачиваются отдельно.</details>
+<details><summary>Дневной визит <strong>от 1 490 ₽</strong></summary>Дети до 18 лет — 1 490 ₽, взрослые — 2 990 ₽. Включены аквапарк, пляж и спортивные площадки. Питание и вечерняя программа оплачиваются отдельно.</details>
+<details><summary>Ночной клуб 18+ <strong>2 000 ₽</strong></summary>Для проживающих вход включён. Для остальных гостей — 2 000 ₽ с человека. Бар, игры в казино и VIP-зоны оплачиваются отдельно.</details>
+<details><summary>Лазертаг 18+ <strong>990 ₽</strong></summary>Стоимость одной игры для одного человека. Арена расположена в клубе. Для посещения нужен вход в клуб.</details>
+<button class="cta" id="pricePlan">Спланировать поездку ↗</button></section>
+</main>
+<footer><div class="wrap">AURA RESORT · Приморье <a href="#top">Наверх ↑</a><p>Учебный архитектурный проект. Цены демонстрационные. Бронирование и оплата недоступны.</p></div></footer>
+<dialog id="modal" aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><div id="content"></div></dialog>
+</body></html>

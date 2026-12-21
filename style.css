@@ -1,0 +1,108 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;--paper:#f7f6ef;--ink:#163e35;--accent:#195345;--line:#173e352c;background:var(--paper);color:var(--ink);font:17px/1.55 "Segoe UI",Arial,sans-serif;transition:background .5s,color .5s}
+body.dark{--paper:#141024;--ink:#fff5ee;--accent:#743790;--line:#fff3;color-scheme:dark}
+a,button,input,select{font:inherit;color:inherit;text-decoration:none}
+button,select,input,summary{cursor:pointer;background:transparent;border:0;padding:0}
+button:hover,a:hover{opacity:.82}
+.wrap{width:min(89%,1500px);margin:auto}
+header{height:clamp(670px,87svh,990px);position:relative;color:white;display:flex;flex-direction:column;isolation:isolate}
+#sky,#sky:after,#sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sky{z-index:-1;background:#183c38;overflow:hidden}
+#sky:after{content:"";background:linear-gradient(180deg,#071c29a6,transparent 37%,#041b245e),linear-gradient(90deg,#061d24a8,transparent 80%)}
+#sky img{opacity:0;transition:opacity .65s,transform .85s;transform:scale(1.04)}
+#sky img.on{opacity:1;transform:none}
+.dark #sky:after{background:linear-gradient(90deg,#0d051ed9,transparent),linear-gradient(#08051c88,transparent,#10062485)}
+.bar,.logo,nav,.switch,.switch button,.slides,.intro,.booking,.cta,summary,.line{display:flex;align-items:center}
+.bar,.intro,.cta,summary,.line{justify-content:space-between}
+.bar{min-height:100px;border-bottom:1px solid #fff5}
+.logo{font:32px/1 Georgia;letter-spacing:4px;gap:8px}
+.logo small{display:block;font:10px/1.5 Arial;letter-spacing:6px;padding-left:3px}
+nav{gap:clamp(16px,3vw,60px);font-size:16px}
+.switch{border:1px solid #fff7;border-radius:32px;padding:4px;background:#10233330}
+.switch button{gap:7px;padding:9px 16px;border-radius:24px;font-size:14px}
+.switch svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.switch [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.dark .switch [aria-pressed=true]{background:#f6e8ff;color:#341648}
+#burger{display:none}
+.intro{flex:1;align-items:end;padding:55px 0 128px}
+h1,h2,h3{font:normal clamp(40px,4.7vw,80px)/1.07 Georgia;letter-spacing:-.043em;margin:20px 0 36px}
+h1{font-size:clamp(62px,6.45vw,117px);margin:18px 0 25px;line-height:1.02}
+h1 i{font-weight:400}
+.tag,#counter{font-size:12px;letter-spacing:2.6px;font-weight:600;text-transform:uppercase}
+.tag:before{content:"";width:38px;height:1px;background:currentColor;display:inline-block;vertical-align:middle;margin-right:15px}
+#copy a{display:inline-block;border-bottom:1px solid #fffc;padding:6px 0}
+#copy a span{margin-left:18px}
+.slides{gap:10px}
+.slides button,#close{width:48px;height:48px;border-radius:50%;border:1px solid #fffa;font:24px Georgia}
+.slides button:hover{background:#fff3}
+#counter{margin-right:12px}
+.booking{position:absolute;inset:auto 0 0;transform:translateY(50%);background:var(--paper);color:var(--ink);padding:24px 2%;box-shadow:0 12px 45px #001c221a;border-radius:18px;gap:2%}
+.booking label,#guests{flex:1;min-width:0;text-align:left;font-size:14px;border-right:1px solid var(--line);padding-right:1%}
+.booking label:first-child{flex:1.23}
+.booking input,select,#guests strong{display:block;margin-top:5px;font:600 16px "Segoe UI",Arial;width:100%;min-width:0}
+option{background:var(--paper)}
+.cta{background:var(--accent);color:white;border-radius:10px;padding:19px 28px;gap:24px;font-weight:500;justify-content:center}
+.cta span{font-size:21px}
+section{padding:75px 0;border-bottom:1px solid var(--line)}
+#explore{padding-top:140px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;overflow:hidden;isolation:isolate;aspect-ratio: .94;border-radius:16px;color:white;text-align:left;padding:26px;display:flex;flex-direction:column;justify-content:end;background:#142e2c}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .65s}
+.card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 25%,#061a20e6)}
+.card:hover{opacity:1}.card:hover img{transform:scale(1.05)}
+.card strong{font:clamp(26px,2.5vw,46px) Georgia;letter-spacing:-.03em}
+.card small{margin-top:7px;font-size:15px}
+.map{position:relative}.map img,dialog img{width:100%;display:block;border-radius:14px}
+#pins button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#132e22;width:39px;height:39px;box-shadow:0 3px 15px #0005}
+#places{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#places button{padding:8px 14px;border:1px solid var(--line);border-radius:25px}
+#map button[aria-pressed=true]{background:var(--accent);color:white}
+#place{min-height:56px}
+details,.line{border-top:1px solid var(--line);padding:20px 0}
+details[open] summary{margin-bottom:15px}
+summary{font-size:21px;gap:10px;list-style:none}summary strong{font-size:17px;margin-left:auto}
+summary:after{content:"+"}details[open] summary:after{content:"−"}
+footer{padding:55px 0;font-size:14px}footer a{float:right}footer p{opacity:.8}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:18px;padding:34px;width:min(620px,94%);max-height:90svh}
+dialog::backdrop{background:#041620aa;backdrop-filter:blur(6px)}
+body:has(dialog[open]){overflow:hidden}
+#close{background:var(--paper);color:var(--ink);position:absolute;right:12px;top:10px;border-color:var(--line)}
+dialog h2{font-size:37px;margin-right:34px}dialog .cta{width:100%;margin-top:18px}
+dialog input{width:66px;background:var(--line);border-radius:6px;padding:7px}
+dialog small{display:block;margin:16px 0}
+.line{gap:10px;padding:12px 0}.line b{white-space:nowrap}
+@media(max-width:1050px){
+#burger{display:block;font-size:24px}.switch{margin-left:auto;margin-right:16px}
+nav{display:none;position:absolute;top:83px;right:5%;background:var(--paper);color:var(--ink);padding:28px;border-radius:12px;z-index:3}
+nav.open{display:flex;flex-direction:column;align-items:start}
+.booking{flex-wrap:wrap;gap:15px}.booking .cta{width:100%;padding:10px}
+.intro{padding-bottom:144px}.card{padding:16px;aspect-ratio:.78}.cards{gap:12px}
+}
+@media(max-width:760px){
+body{font-size:16px}.logo{font-size:21px;letter-spacing:2px;gap:4px}.logo small{font-size:8px;letter-spacing:3px}.logo svg{width:36px}
+.switch button{padding:7px 10px;font-size:13px}.switch svg{display:none}.switch{margin-right:10px;padding:2px}
+.bar{min-height:74px}header{height:clamp(600px,85svh,820px)}
+.intro{flex-direction:column;align-items:start;justify-content:end;gap:26px;padding:0 0 158px}
+h1{font-size:clamp(36px,10.4vw,70px)}.tag{font-size:10px;letter-spacing:1.6px}
+.slides button{width:40px;height:40px}
+.booking{padding:16px;gap:15px 6%}.booking label,.booking label:first-child,#guests{flex:1 0 46%;border:0;font-size:12px;padding:0}
+.booking input,select,#guests strong{font-size:14px}
+.cards{grid-template-columns:1fr}.card{aspect-ratio:1.35;padding:23px}
+section{padding:44px 0}#explore{padding-top:145px}summary,summary strong{font-size:15px}
+#pins button{width:28px;height:28px;font-size:13px}#places button{font-size:14px}
+dialog{padding:22px}dialog h2{font-size:31px}
+}
+@media(max-width:375px){.logo svg{display:none}.booking input,select,#guests strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{body:has(dialog[open])>*:not(dialog){display:none}dialog[open]{position:static;max-height:none;width:100%;color:black;background:white}dialog button{display:none!important}}
+#copy{text-shadow:0 2px 18px #02151880}
+#sky:after{background:linear-gradient(180deg,#071c29a6,transparent 37%,#041b245e),linear-gradient(90deg,#061d24bd,#061d245e 48%,transparent 84%)}
+#section-view{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#section-view div{position:absolute;inset:0;background:#122829 url("images/{3D}.png") center / min(98%,1365px) auto no-repeat;display:none}
+@media(prefers-reduced-motion:no-preference){
+#section-view .down,#section-view .up{display:block;animation:pass 1.15s ease-in-out both}
+#section-view .up{animation-direction:reverse}
+@keyframes pass{0%{transform:translateY(101%)}38%,58%{transform:translateY(0)}100%{transform:translateY(-101%)}}
+}
+@media print{dialog input{appearance:textfield}dialog input::-webkit-inner-spin-button{display:none}}

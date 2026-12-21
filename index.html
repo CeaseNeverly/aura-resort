@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><title>Aura Resort — семейный курорт в Приморье</title>
 <meta name="description" content="Учебный проект курорта на побережье Приморья. Коттеджи, аквапарк, пляж и ночной клуб 18+.">
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script></head>
 <body>
 <header id="top">
 <div id="sky"></div>
@@ -24,8 +24,9 @@
 </header>
 <main class="wrap">
 <section id="explore"><p class="tag">Территория курорта</p><h2>Отдых в своём ритме</h2><div class="cards" id="cards"></div></section>
-<section id="map"><p class="tag">Генеральный план</p><h2>Карта курорта</h2>
-<div class="map"><img src="images/map.jpg" alt="В центре аквапарк, по обе стороны от него коттеджи"><div id="pins"></div></div>
+<section id="map"><p class="tag">Схема территории</p><h2>Карта курорта</h2>
+<button id="original" aria-pressed="false">Показать исходный генплан</button>
+<div class="map"><img id="aerial" loading="lazy" src="images/plan.webp" alt="В центре аквапарк, по обе стороны от него коттеджи"><div id="pins"></div></div>
 <div id="places"></div><p id="place" aria-live="polite"></p></section>
 <section id="rates"><p class="tag">Планирование поездки</p><h2>Стоимость отдыха</h2>
 <details open><summary>Коттедж с завтраком <strong>19 900 ₽ / ночь</strong></summary>До шести гостей в одном доме. В стоимость входят завтраки, аквапарк, сауны, пляж с шезлонгами, спортивные площадки, парковка и вход в клуб для совершеннолетних. Обед, ужин, доставка и напитки в баре оплачиваются отдельно.</details>
@@ -34,7 +35,7 @@
 <details><summary>Лазертаг 18+ <strong>990 ₽</strong></summary>Стоимость одной игры для одного человека. Арена расположена в клубе. Для посещения нужен вход в клуб.</details>
 <button class="cta" id="pricePlan">Спланировать поездку ↗</button></section>
 </main>
-<footer><div class="wrap">AURA RESORT · Приморье <a href="#top">Наверх ↑</a><p>Учебный архитектурный проект. Цены демонстрационные. Бронирование и оплата недоступны.</p></div></footer>
+<footer><div class="wrap">AURA RESORT · Приморье <a href="#top">Наверх ↑</a><p>Учебный архитектурный проект. Часть иллюстраций создана с помощью ИИ на основе авторских рендеров. Цены демонстрационные. Бронирование и оплата недоступны.</p></div></footer>
 <dialog id="modal" aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><div id="content"></div></dialog>
 </body></html>
 

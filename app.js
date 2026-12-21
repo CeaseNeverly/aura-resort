@@ -1,41 +1,57 @@
 const $ = id => document.getElementById(id)
 const money = x => x.toLocaleString('ru-RU')+' ₽'
 const src = file => 'images/'+file
-const dayImages = ['8.jpg','2.jpg','5.jpg','10.jpg','3.jpg','4.jpg','6.jpg','7.jpg','9.jpg']
+const dayImages = ['pool.webp','8.jpg','2.jpg','5.jpg','10.jpg','3.jpg','4.jpg','6.jpg','7.jpg','9.jpg']
 const nightImages = ['Клуб.png','Лундж зона.png','Лазер таг.png','Казино+игровые автоматы.png']
-let dark=false, slide=0
-function photo(step=0){
+let dark=false, slide=0, frame=0
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const positions=[0,0]
+async function photo(step=0){
   const files=dark?nightImages:dayImages
   slide=(slide+step+files.length)%files.length
+  positions[Number(dark)]=slide
+  const token=++frame
   const image=new Image()
   image.alt=''
-  image.onload=()=>{
-    if(image.dataset.key!==$('sky').dataset.key)return
-    const old=$('sky').lastElementChild
-    $('sky').append(image)
-    requestAnimationFrame(()=>requestAnimationFrame(()=>image.classList.add('on')))
-    if(old)setTimeout(()=>old.remove(),900)
-  }
-  image.dataset.key=$('sky').dataset.key=files[slide]
   image.src=src(files[slide])
-  $('counter').textContent='0'+(slide+1)+'  /  0'+files.length
+  const pad=i=>String(i).padStart(2,'0')
+  $('counter').textContent=pad(slide+1)+'  /  '+pad(files.length)
+  try { await image.decode() } catch {
+    if(token===frame) $('counter').textContent='Кадр недоступен'
+    return
+  }
+  if(token!==frame)return
+  const sky=$('sky')
+  const previous=[...sky.children]
+  sky.append(image)
+  image.className='on'
+  if(previous.length&&!reduced.matches){
+    const fade=image.animate([{opacity:0,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],
+      {duration:step?480:820,easing:'cubic-bezier(.22,.6,.32,1)'})
+    await fade.finished
+  }
+  previous.forEach(node=>node.remove())
 }
 $('prev').onclick=()=>photo(-1)
 $('next').onclick=()=>photo(1)
 $('burger').onclick=()=>$('burger').setAttribute('aria-expanded',$('menu').classList.toggle('open'))
 $('menu').onclick=()=>{if($('menu').classList.contains('open'))$('burger').click()}
 const info={
- stay:['Домики','16 коттеджей · до 6 гостей','map.jpg','Две группы домов стоят по сторонам от аквапарка. В каждом коттедже 70 м². Начните утро с завтрака, а затем отправляйтесь к воде всей семьёй.','19 900 ₽ за ночь с завтраком','stay'],
- water:['Аквапарк','Горки, бассейны и сауны','5.jpg','Для малышей предусмотрены мелкие детские бассейны. Для взрослых — водные горки, бассейн с солёной водой, гидромассаж и сауны.','Включён в проживание. Дневной вход от 1 490 ₽.','visit'],
- coast:['Пляж','Шезлонги и спорт у моря','4.jpg','После бассейна спуститесь к песчаному берегу. У воды можно провести день на шезлонге или заглянуть на открытую тренировочную площадку. Изображение показывает комплекс со стороны берега.','Входит в проживание и дневной визит.','visit'],
- food:['Кафе у воды','Завтрак для гостей домиков','10.jpg','Завтрак для каждого проживающего включён в стоимость дома. Загляните в кафе на обед или закажите ужин в домик.','Обед, ужин, доставка и напитки в баре оплачиваются отдельно.','stay'],
+ stay:['Домики','16 коттеджей · до 6 гостей','cabin.webp','Две группы домов стоят по сторонам от аквапарка. В каждом коттедже 70 м². Начните утро с завтрака, а затем отправляйтесь к воде всей семьёй.','19 900 ₽ за ночь с завтраком','stay'],
+ water:['Аквапарк','Горки, бассейны и сауны','pool.webp','Для малышей предусмотрены мелкие детские бассейны. Для взрослых — водные горки, бассейн с солёной водой, гидромассаж и сауны.','Включён в проживание. Дневной вход от 1 490 ₽.','visit'],
+ coast:['Пляж','Шезлонги и спорт у моря','beach.webp','После бассейна спуститесь к песчаному берегу. У воды можно провести день на шезлонге или заглянуть на открытую тренировочную площадку. Изображение показывает комплекс со стороны берега.','Входит в проживание и дневной визит.','visit'],
+ food:['Кафе у воды','Завтрак для гостей домиков','cafe.webp','Завтрак для каждого проживающего включён в стоимость дома. Загляните в кафе на обед или закажите ужин в домик.','Обед, ужин, доставка и напитки в баре оплачиваются отдельно.','stay'],
  club:['Ночной клуб','Танцпол и караоке · 18+',nightImages[0],'Под склоном открывается другой мир. Начните вечер у бара, выходите на танцпол или соберите друзей в караоке. Вся территория клуба доступна с 18 лет.','Вход для проживающих включён, для остальных — 2 000 ₽.','party'],
  bar:['Лаундж','Бар и VIP-зоны · 18+',nightImages[1],'Мягкая подсветка, низкие столики и отдельные места для компании рядом с баром.','Напитки и VIP-зоны оплачиваются отдельно.','party'],
  laser:['Лазертаг','Неоновая арена · 18+',nightImages[2],'Разделитесь на команды и найдите соперников в лабиринте за светящимися перегородками. Перед игрой — инструктаж.','990 ₽ за игру с человека дополнительно к входу в клуб.','party'],
  casino:['Казино','Игровые автоматы · 18+',nightImages[3],'Отдельный игровой зал в клубной части комплекса. Посещение только для совершеннолетних.','Игры оплачиваются отдельно. На сайте ставок нет.','party']
 }
 function mode(n){
-  dark=n;slide=0
+  const changing=n!==dark
+  dark=n;slide=positions[Number(n)]
+  if(changing&&!reduced.matches){
+    $('copy').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:460,easing:'ease-out'})
+  }
   document.body.classList.toggle('dark',n)
   $('day').setAttribute('aria-pressed',!n)
   $('night').setAttribute('aria-pressed',n)
@@ -45,7 +61,7 @@ function mode(n){
   photo()
   $('cards').innerHTML=(n?['club','casino','laser','bar','water','stay']:['stay','water','club','coast','food','laser']).map(k=>{
     const [title,sub,file]=info[k]
-    return '<button class="card" data-id="'+k+'"><img loading="lazy" alt="" src="'+src(file)+'"><strong>'+title+' ↗</strong><small>'+sub+'</small></button>'
+    return '<button class="card" data-id="'+k+'"><img loading="lazy" alt="" src="'+src(file)+'"><strong>'+title+'</strong><small>'+sub+'</small></button>'
   }).join('')
 }
 
@@ -75,11 +91,11 @@ document.addEventListener('click',e=>{
  if(Object.hasOwn(info,k)){e.preventDefault();detail(k)}
 })
 const places=[
- ['Домики',15,60,'Два ряда коттеджей по обе стороны от главного здания.','stay'],
- ['Аквапарк',50,67,'Бассейны и горки на нижних террасах у берега.','water'],
+ ['Домики',13,56,'Два ряда коттеджей по обе стороны от главного здания.','stay'],
+ ['Аквапарк',56,76,'Бассейны и горки на нижних террасах у берега.','water'],
  ['Клуб 18+',54,40,'Подземная часть комплекса с баром, казино и лазертагом.','club'],
  ['Парковка',47,8,'Главный въезд и стоянка над комплексом. Парковка входит в проживание.'],
- ['Пляж',38,91,'Береговая зона у нижнего края склона.','coast']
+ ['Пляж',24,91,'Береговая зона у нижнего края склона.','coast']
 ]
 function place(idx){
  document.querySelectorAll('#map button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.i)===idx))
@@ -140,15 +156,16 @@ $('plan').onclick=()=>{
  $('calc').onsubmit=e=>{e.preventDefault();window.print()}
  total()
 }
-const stage=document.createElement('div')
-stage.id='section-view'
-stage.setAttribute('aria-hidden','true')
-document.querySelector('header').append(stage)
-function switchScene(n){
- if(n===dark)return
- stage.innerHTML='<div class="'+(n?'down':'up')+'"></div>'
- mode(n)
-}
-$('night').onclick=()=>switchScene(true)
-$('day').onclick=()=>switchScene(false)
 
+$('night').onclick=()=>{if(!dark)mode(true)}
+$('day').onclick=()=>{if(dark)mode(false)}
+
+$('original').onclick=()=>{
+ const original=$('original').getAttribute('aria-pressed')!=='true'
+ $('original').setAttribute('aria-pressed',original)
+ $('original').textContent=original?'Вернуться к карте курорта':'Показать исходный генплан'
+ $('aerial').src=src(original?'map.jpg':'plan.webp')
+ $('pins').hidden=original
+ $('places').hidden=original
+ $('place').hidden=original
+}

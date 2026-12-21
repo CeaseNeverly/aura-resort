@@ -10,8 +10,6 @@ header{height:clamp(670px,87svh,990px);position:relative;color:white;display:fle
 #sky,#sky:after,#sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #sky{z-index:-1;background:#183c38;overflow:hidden}
 #sky:after{content:"";background:linear-gradient(180deg,#071c29a6,transparent 37%,#041b245e),linear-gradient(90deg,#061d24a8,transparent 80%)}
-#sky img{opacity:0;transition:opacity .65s,transform .85s;transform:scale(1.04)}
-#sky img.on{opacity:1;transform:none}
 .dark #sky:after{background:linear-gradient(90deg,#0d051ed9,transparent),linear-gradient(#08051c88,transparent,#10062485)}
 .bar,.logo,nav,.switch,.switch button,.slides,.intro,.booking,.cta,summary,.line{display:flex;align-items:center}
 .bar,.intro,.cta,summary,.line{justify-content:space-between}
@@ -98,11 +96,24 @@ dialog{padding:22px}dialog h2{font-size:31px}
 @media print{body:has(dialog[open])>*:not(dialog){display:none}dialog[open]{position:static;max-height:none;width:100%;color:black;background:white}dialog button{display:none!important}}
 #copy{text-shadow:0 2px 18px #02151880}
 #sky:after{background:linear-gradient(180deg,#071c29a6,transparent 37%,#041b245e),linear-gradient(90deg,#061d24bd,#061d245e 48%,transparent 84%)}
-#section-view{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-#section-view div{position:absolute;inset:0;background:#122829 url("images/{3D}.png") center / min(98%,1365px) auto no-repeat;display:none}
-@media(prefers-reduced-motion:no-preference){
-#section-view .down,#section-view .up{display:block;animation:pass 1.15s ease-in-out both}
-#section-view .up{animation-direction:reverse}
-@keyframes pass{0%{transform:translateY(101%)}38%,58%{transform:translateY(0)}100%{transform:translateY(-101%)}}
-}
 @media print{dialog input{appearance:textfield}dialog input::-webkit-inner-spin-button{display:none}}
+
+.booking,.switch button,.cta{transition:background-color .45s,color .45s}
+.card{border-radius:18px;padding:clamp(18px,2.1vw,36px)}
+.card:before{background:linear-gradient(180deg,transparent 36%,rgba(4,20,20,.14) 53%,rgba(4,20,20,.84))}
+.card strong{display:flex;align-items:center;justify-content:space-between}
+.card strong:after{content:"↗";font:22px Arial;width:38px;height:38px;display:grid;place-items:center;border:1px solid #fff9;border-radius:100%}
+.card:hover strong:after{background:white;color:#193e35}
+dialog img{max-height:42svh;object-fit:cover}
+#map .map{overflow:hidden;border-radius:16px}
+#map button{transition:background-color .25s,box-shadow .25s}
+#pins button[aria-pressed=true]{box-shadow:0 0 0 6px #fff8,0 4px 16px #081c21aa}
+@media(min-width:761px) and (max-width:1080px){.cards{grid-template-columns:repeat(2,1fr);gap:18px}.card{aspect-ratio:1.04}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#original{border-bottom:1px solid currentColor;margin-bottom:20px;font-size:15px}
+#map #original[aria-pressed]{background:none;color:inherit}
+#places[hidden]{display:none}
+#map h2{margin-bottom:16px}
+.card[data-id=water] img{object-position:72% center}
+@media(max-width:760px){#sky img{object-position:64% center}.dark #sky img{object-position:center}}

@@ -144,3 +144,20 @@ dialog img{max-height:42svh;object-fit:cover}
 #tariffs{margin-bottom:20px}
 @media(min-width:761px){.dark .cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){#noir:not([hidden]){grid-template-columns:1fr}.dark .card{aspect-ratio:1.14}.dark .logo small{letter-spacing:4px}.switch button{padding-inline:7px}}
+
+.booking[hidden]{display:none}
+.dark{--paper:#100d17;--accent:#683b67;--ink:#f9eee8}
+.dark h1 i,.dark .tag,#shortcuts svg{color:#ebc698}
+#shortcuts:not([hidden]){display:grid;grid-template-columns:repeat(4,1fr);position:absolute;inset:auto 0 0;transform:translateY(45%);gap:12px}
+#shortcuts button{background:linear-gradient(120deg,#241a2df7,#100d19f7);border:1px solid #d5b79255;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:15px;min-height:110px;font:clamp(18px,1.8vw,30px) Georgia;box-shadow:0 12px 35px #0e061e55}
+#shortcuts svg{width:34px;stroke:currentColor;fill:none;stroke-width:1.35}
+#shortcuts button:hover{border-color:#ebc698;opacity:1;background:#322239}
+.badge{position:absolute;left:20px;top:20px;font:500 14px "Segoe UI",sans-serif;background:#100b19db;padding:7px 13px;border-radius:30px}
+.dark img[src$="noir.webp"]{filter:none}
+#addShow,#arena,#drinks,#nightRates button,#back{color:#ebc698;text-decoration:underline;text-underline-offset:5px}
+#evening label,#addShow{display:block;margin:15px 0}
+#evening .line{display:flex}
+#evening select{padding:10px 0}
+@media(max-width:760px){#shortcuts:not([hidden]){grid-template-columns:1fr 1fr;gap:7px}#shortcuts button{min-height:74px;font-size:17px;gap:8px}#shortcuts svg{width:22px}.dark #explore{padding-top:112px}.dark .intro{padding-bottom:115px}}
+
+#close{z-index:2}

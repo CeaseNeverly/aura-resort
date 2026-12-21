@@ -124,3 +124,23 @@ dialog img{max-height:42svh;object-fit:cover}
 @media(min-width:761px){.dark .cards{grid-template-columns:repeat(3,1fr)}}
 
 .card[data-id=laser] img{object-position:88% center}
+
+#modal:has(.age){background:#191420;color:#fff4e6;max-width:495px}
+.age{text-align:center;padding:12px 0;font-size:16px}
+.age span{display:inline-grid;place-items:center;border:1px solid #dcbf97;border-radius:50%;width:82px;height:82px;font:35px Georgia;color:#efcea2}
+.age h2{margin:22px 0;font-size:32px}
+.age .cta{background:#ecd3ac;color:#211b28}
+#decline{margin-top:20px;text-decoration:underline;text-underline-offset:5px}
+#restriction{margin:-10px 0 30px;max-width:640px}
+.dark .card{aspect-ratio:1.36}
+.dark .card[data-id=casino]{color:#ffe0ac}
+.dark .card strong{font-family:Georgia}
+#noir:not([hidden]){display:grid;grid-template-columns:1fr 1fr;margin-top:24px;align-items:center;background:#29131f;border-radius:18px;overflow:hidden}
+#noir img{width:100%;height:100%;object-fit:cover;filter:hue-rotate(55deg) saturate(.62) brightness(.78)}
+#noir>div{padding:clamp(24px,4vw,70px)}
+#noir h3{font:italic clamp(40px,5vw,76px) Georgia;color:#f5d1ac;margin:16px 0}
+#noir button{border-bottom:1px solid #e8c599}
+.warning{padding:14px 20px;background:#d7b68814;border-left:2px solid #d7b688;color:#f6ddbe}
+#tariffs{margin-bottom:20px}
+@media(min-width:761px){.dark .cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){#noir:not([hidden]){grid-template-columns:1fr}.dark .card{aspect-ratio:1.14}.dark .logo small{letter-spacing:4px}.switch button{padding-inline:7px}}

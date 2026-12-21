@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><title>Aura Resort — семейный курорт в Приморье</title>
 <meta name="description" content="Учебный проект курорта на побережье Приморья. Семейный отдых у моря.">
-<link rel="stylesheet" href="style.css?v=4"><script defer src="app.js?v=5"></script></head>
+<link rel="stylesheet" href="style.css?v=6"><script defer src="app.js?v=6"></script></head>
 <body>
 <header id="top">
 <div id="sky"></div>
@@ -11,7 +11,7 @@
 <svg width="64" height="48" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 28a22 22 0 0 1 44 0M16 27a16 16 0 0 1 32 0M22 26a10 10 0 0 1 20 0M2 32Q17 26 32 32T62 32M7 37Q17 32 32 37T57 37M15 42Q22 39 32 42T49 42"/></svg>
 <span>AURA<small>RESORT</small></span></a>
 <nav id="menu"><a href="#stay">Домики</a><a href="#water">Аквапарк</a><a href="#laser">Лазертаг</a><a href="#map">Карта</a><a href="#rates">Цены</a></nav>
-<div class="switch"><button id="day" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>День</button><button id="night" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>Ночь</button></div>
+<div class="switch"><button id="day" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>День</button><button id="night" aria-haspopup="dialog" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>Ночь 18+</button></div>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">☰</button></div>
 <div class="intro wrap"><div id="copy"></div>
 <div class="slides"><span id="counter"></span><button aria-label="Предыдущий кадр" id="prev">←</button><button aria-label="Следующий кадр" id="next">→</button></div></div>
@@ -23,7 +23,12 @@
 <button class="cta" id="plan">Рассчитать <span>↗︎</span></button></div>
 </header>
 <main class="wrap">
-<section id="explore"><p class="tag">Территория курорта</p><h2>Отдых в своём ритме</h2><div class="cards" id="cards"></div></section>
+<section id="explore"><p class="tag">Территория курорта</p><h2>Отдых в своём ритме</h2><p id="restriction" hidden>Только для гостей от 18 лет, проживающих в Aura Resort. Дневной билет не даёт доступа в вечерние залы.</p>
+<div class="cards" id="cards"></div>
+<aside id="noir" hidden>
+<img loading="lazy" src="images/bar.webp" alt="Камерный зал с мягкой подсветкой и отдельными столиками">
+<div><div class="tag">Aura Club · VIP · 18+</div><h3>Aura Noir</h3><p>За танцполом — камерный зал для вечернего стриптиз-шоу. В программе есть номера с обнажением. Приватные танцы оплачиваются отдельно.</p><button data-id="bar">Об условиях посещения ↗︎</button></div>
+</aside></section>
 <section id="map"><p class="tag">Схема территории</p><h2>Карта курорта</h2>
 <button id="original" aria-pressed="false">Показать исходный генплан</button>
 <div class="map"><img id="aerial" loading="lazy" src="images/plan.webp" alt="В центре аквапарк, по обе стороны от него коттеджи"><div id="pins"></div></div>
@@ -33,8 +38,9 @@
 <details><summary>Дневной визит <strong>от 1 490 ₽</strong></summary>Дети до 18 лет — 1 490 ₽, взрослые — 2 990 ₽. Включены аквапарк, пляж и спортивные площадки. Питание и лазертаг оплачиваются отдельно.</details>
 <details><summary>Лазертаг 14+ <strong>990 ₽</strong></summary>Для проживающих игра включена в стоимость. При визите на день — 990 ₽ за одну игру с человека. Играть можно с 14 лет.</details></div>
 <div id="nightRates" hidden>
-<details open><summary>Вход 18+ <strong>2 000 ₽</strong></summary>Стоимость на одного гостя. Для проживающих вход и игровые автоматы уже включены.</details>
-<details><summary>Казино и лаундж</summary>Ставки, напитки и VIP-зоны оплачиваются отдельно. Денежные операции на сайте недоступны.</details>
+<p>Только для совершеннолетних постояльцев на время проживания. Цены указаны за одного человека.</p>
+<details open><summary>Aura Club <strong>от 1 200 ₽</strong></summary><div id="tariffs"></div>В стоимость входят танцпол и караоке. Для посещения шоу Aura Noir выберите VIP. Напитки и приватные танцы оплачиваются отдельно.</details>
+<details open><summary>Aura Casino <strong>Вход свободный</strong></summary>Клубный абонемент не требуется. Игра идёт на реальные деньги. <p class="warning">18+ · Азартные игры могут вызвать зависимость. Можно потерять всю сумму ставки. На сайте нельзя делать ставки или переводить деньги.</p></details>
 </div>
 <button class="cta" id="pricePlan">Спланировать поездку ↗︎</button></section>
 </main>

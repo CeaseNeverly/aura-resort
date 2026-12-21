@@ -42,10 +42,10 @@ const info={
  water:['Аквапарк','Горки, бассейны и сауны','pool.webp','Для малышей предусмотрены мелкие детские бассейны. Для взрослых — водные горки, бассейн с солёной водой, гидромассаж и сауны.','Посещение аквапарка входит в стоимость проживания.','visit'],
  coast:['Пляж','Шезлонги и спорт у моря','beach.webp','После бассейна спуститесь к песчаному берегу. У воды можно провести день на шезлонге или заглянуть на открытую тренировочную площадку. Изображение показывает комплекс со стороны берега.','Входит в проживание и дневной визит.','visit'],
  food:['Кафе у воды','Завтрак для гостей домиков','cafe.webp','Завтрак для каждого проживающего включён в стоимость дома. Загляните в кафе на обед или закажите ужин в домик.','Обед, ужин, доставка и напитки оплачиваются отдельно.','stay'],
- club:['Ночной клуб','Танцпол и караоке · 18+',nightImages[0],'Под склоном открывается другой мир. Начните вечер у бара, выходите на танцпол или соберите друзей в караоке. Вся территория клуба доступна с 18 лет.','Для проживающих вход и игровые автоматы включены. Вход для остальных — 2 000 ₽.','party'],
- bar:['Лаундж','Бар и VIP-зоны · 18+',nightImages[1],'Мягкая подсветка, низкие столики и отдельные места для компании рядом с баром.','Напитки и VIP-зоны оплачиваются отдельно.','party'],
+ club:['Aura Club','Танцпол · Караоке · Бар','club.webp','Вечер начинается у круглой барной стойки. В центре зала — танцпол, рядом — караоке и вход в VIP-зал Aura Noir.','Только для постояльцев от 18 лет. Вход в клуб оплачивается отдельно. VIP-шоу содержит сцены с обнажением.','party'],
+ bar:['Aura Noir','VIP-зал Aura Club · 18+','bar.webp','Камерное стриптиз-шоу для совершеннолетних постояльцев. В программе есть номера с обнажением.','Вход по VIP-пропуску клуба. Приватные танцы и напитки оплачиваются отдельно.','party'],
  laser:['Лазертаг','Командная игра · 14+','laser.webp','Соберите команду и пройдите инструктаж перед игрой в лабиринте. Участвовать можно с 14 лет.','Входит в проживание. При дневном визите — 990 ₽ за игру с человека.','visit'],
- casino:['Казино','Игровые автоматы · 18+',nightImages[2],'Отдельный игровой зал в клубной части комплекса. Посещение только для совершеннолетних.','Для проживающих игровые автоматы включены. Ставки оплачиваются отдельно. На сайте ставок нет.','party']
+ casino:['Aura Casino','Рулетка · Покер · Блэкджек','casino.webp','Отдельный зал с игровыми столами и денежными автоматами. Для постояльцев от 18 лет вход свободный, клубный билет не нужен.','<p class="warning">18+ · Игра на реальные деньги. Возможна потеря всей ставки и развитие зависимости. На сайте ставки не принимаются.</p>','party']
 }
 function mode(n){
   const changing=n!==dark
@@ -58,10 +58,10 @@ function mode(n){
   $('day').setAttribute('aria-pressed',!n)
   $('night').setAttribute('aria-pressed',n)
   $('copy').innerHTML=n?
-   '<div class="tag">Aura Club · 18+</div><h1>Этажом ниже<br><i>начинается ночь.</i></h1><a href="#club">Открыть клуб <span>↗︎</span></a>':
+   '<div class="tag">Только для постояльцев · 18+</div><h1>Этажом ниже<br><i>начинается ночь.</i></h1><a href="#explore">Выбрать зал <span>↗︎</span></a>':
    '<div class="tag">Семейный курорт · Приморье</div><h1>Дом у моря.<br><i>День у воды.</i></h1><a href="#explore">О курорте <span>↓</span></a>'
   photo()
-  $('cards').innerHTML=(n?['club','casino','bar']:['stay','water','coast','food','laser','sport']).map(k=>{
+  $('cards').innerHTML=(n?['club','casino']:['stay','water','coast','food','laser','sport']).map(k=>{
     const [title,sub,file]=info[k]
     return '<button class="card" data-id="'+k+'"><img loading="lazy" alt="" src="'+src(file)+'"><strong>'+title+'</strong><small>'+sub+'</small></button>'
   }).join('')
@@ -78,10 +78,12 @@ $('close').onclick=()=>$('modal').close()
 function detail(k){
  const [title,sub,file,text,rate,kind]=info[k]
  show('<img src="'+src(file)+'" alt=""><h2 id="heading">'+title+'</h2><b>'+sub+'</b><p>'+text+'</p>'+rate+
- (k==='club'?'<p><a href="#casino">Казино ↗︎</a> · <a href="#bar">Лаундж ↗︎</a></p>':'')+
- '<button id="choose" class="cta">'+(kind==='party'?'Спланировать вечер':kind==='visit'?'Выбрать дневной визит':'Выбрать проживание')+'</button>')
+ (k==='club'?'<p><a href="#bar">VIP-шоу Aura Noir ↗︎</a></p>':'')+
+ '<button id="choose" class="cta">'+(k==='casino'?'Понятно':kind==='party'?'Выбрать пропуск':kind==='visit'?'Выбрать дневной визит':'Выбрать проживание')+'</button>')
  $('choose').onclick=()=>{
   $('modal').close()
+  if(k==='casino')return
+  if(k==='bar')type.value='vip'
   if(!dark) type.value=kind
   update();location.hash='top';$('start').focus({preventScroll:true})
  }
@@ -90,7 +92,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a,button')
  if(!a)return
  const k=a.dataset.id||a.hash?.slice(1)
- if(Object.hasOwn(info,k)){e.preventDefault();detail(k)}
+ if(Object.hasOwn(info,k)&&dark===(info[k][5]==='party')){e.preventDefault();detail(k)}
 })
 const places=[
  ['Домики',13,56,'Два ряда коттеджей по обе стороны от главного здания.','stay'],
@@ -118,7 +120,7 @@ start.min=iso(new Date());start.value=plus(start.min,1);end.value=plus(start.val
 let adults=2,kids=0,teens=0
 function update(){
  $('leave').hidden=type.value!=='stay'
- $('dateText').textContent=type.value==='stay'?'Заезд':'Дата визита'
+ $('dateText').textContent=dark?'Первый вечер':type.value==='stay'?'Заезд':'Дата визита'
  $('count').textContent=adults+' взр.'+(dark?' · 18+':' · '+(kids+teens)+' дет.')
  if(start.value)end.min=plus(start.value,1)
 }
@@ -140,17 +142,17 @@ $('guests').onclick=()=>{
 }
 $('pricePlan').onclick=()=>{location.hash='top';type.focus({preventScroll:true})}
 $('plan').onclick=()=>{
- const stay=type.value==='stay', pass=type.value==='pass'
+ const stay=type.value==='stay', pass=passes[type.value]
  if(!start.reportValidity()||(stay&&!end.reportValidity()))return
  const nights=(end.valueAsNumber-start.valueAsNumber)/86400000
  const houses=Math.ceil((adults+kids+teens)/6)
  if(stay&&houses>16){show('<h2 id="heading">Недостаточно мест</h2>В 16 домиках можно разместить до 96 гостей. Уменьшите число гостей.');return}
  const date=i=>i.value.split('-').reverse().join('.')
- const base=dark?(pass?0:adults*2000):stay?houses*nights*19900:2990*adults+1490*(teens+kids)
- const label=dark?(pass?'Вход включён':'Вход 18+'):stay?houses+' дом. × '+nights+' ноч. × 19 900 ₽':'Дневной визит'
+ const base=dark?adults*pass[1]:stay?houses*nights*19900:2990*adults+1490*(teens+kids)
+ const label=dark?pass[0]+' × '+adults+' чел.':stay?houses+' дом. × '+nights+' ноч. × 19 900 ₽':'Дневной визит'
  const row=(t,v)=>'<div class="line">'+t+'<b>'+money(v)+'</b></div>'
- const included=dark?(pass?'Для проживающих вход и игровые автоматы включены.':'Вход — 2 000 ₽ с человека.'):stay?'Включены завтраки, аквапарк, пляж, сауны, спортплощадки и парковка.':'Аквапарк, пляж и спортплощадки включены.'
- const extras=dark?'Бар, ставки в казино и VIP-зоны оплачиваются отдельно.':stay?'Обед, ужин и доставка оплачиваются отдельно.':'Питание оплачивается отдельно.'
+ const included=dark?'Aura Club · 18+ · Только для постояльцев в период проживания. '+(type.value.startsWith('vip')?'VIP-шоу Aura Noir включено.':'Включены танцпол и караоке.'):stay?'Включены завтраки, аквапарк, пляж, сауны, спортплощадки и парковка.':'Аквапарк, пляж и спортплощадки включены.'
+ const extras=dark?'Напитки и приватные танцы оплачиваются отдельно.':stay?'Обед, ужин и доставка оплачиваются отдельно.':'Питание оплачивается отдельно.'
  show('<div class="tag">'+$('brand').textContent+'</div><h2 id="heading">'+(dark?'План вечера':'План поездки')+'</h2>'+date(start)+(stay?' — '+date(end):'')+' · '+$('count').textContent+
  row(label,base)+'<p>'+included+'</p><form id="calc">'+
  (dark?'':numberField('players',stay?'Лазертаг 14+ · включён':'Лазертаг 14+ · 990 ₽ с игрока',0,adults+teens))+
@@ -164,7 +166,13 @@ $('plan').onclick=()=>{
  $('calc').onsubmit=e=>{e.preventDefault();window.print()}
  total()
 }
-$('night').onclick=()=>{if(!dark)mode(true)}
+$('night').onclick=()=>{
+ if(dark)return
+ if($('menu').classList.contains('open'))$('burger').click()
+ show('<div class="age"><span>18+</span><h2 id="heading">Вечерняя программа</h2><p>Раздел содержит описание стриптиз-шоу и азартных игр на деньги. Посещение клуба и казино доступно только совершеннолетним постояльцам курорта.</p><p>Азартные игры связаны с риском потери денег и развития зависимости.</p><button class="cta" id="accept">Мне есть 18 лет</button><button id="decline">Остаться в дневной версии</button></div>')
+ $('decline').onclick=()=>$('modal').close()
+ $('accept').onclick=()=>{$('modal').close();mode(true)}
+}
 $('day').onclick=()=>{if(dark)mode(false)}
 
 $('original').onclick=()=>{
@@ -177,8 +185,13 @@ $('original').onclick=()=>{
  $('place').hidden=original
 }
 
-const menus=[$('menu').innerHTML,'<a href="#club">Танцпол</a><a href="#casino">Казино</a><a href="#bar">Лаундж</a><a href="#rates">Цены</a>']
-const options=[type.innerHTML,'<option value="party">Обычный вход</option><option value="pass">Я проживаю в Aura</option>']
+const menus=[$('menu').innerHTML,'<a href="#club">Клуб</a><a href="#casino">Казино</a><a href="#noir">VIP-шоу</a><a href="#rates">Цены</a>']
+const passes={
+ one:['1 вечер',1200],three:['3 вечера',2900],week:['7 вечеров',5900],
+ vip:['VIP · 1 вечер',4900],vipweek:['VIP · 7 вечеров',14900]
+}
+$('tariffs').innerHTML=Object.values(passes).map(([name,price])=>'<div class="line">'+name+'<b>'+money(price)+'</b></div>').join('')
+const options=[type.innerHTML,Object.entries(passes).map(([id,[name]])=>'<option value="'+id+'">'+name+'</option>').join('')]
 const visits=[{},{}]
 let active
 function renderSection(n){
@@ -192,18 +205,20 @@ function renderSection(n){
  end.value=saved.end??plus(start.min,3)
  update()
  $('menu').innerHTML=menus[active]
- $('format').textContent=n?'Тип входа':'Формат отдыха'
+ $('format').textContent=n?'Пропуск в клуб':'Формат отдыха'
  $('map').hidden=n
+ $('noir').hidden=!n
+ $('restriction').hidden=!n
  $('dayRates').hidden=n
  $('nightRates').hidden=!n
- $('brand').textContent=n?'AURA CLUB':'AURA RESORT'
- document.title=n?'Aura Club — ночной клуб 18+':'Aura Resort — семейный курорт в Приморье'
- document.querySelector('.logo small').textContent=n?'CLUB':'RESORT'
+ $('brand').textContent=n?'AURA · 18+':'AURA RESORT'
+ document.title=n?'Aura — вечерняя программа 18+':'Aura Resort — семейный курорт в Приморье'
+ document.querySelector('.logo small').textContent=n?'NIGHT':'RESORT'
  document.querySelector('.logo').setAttribute('aria-label',$('brand').textContent)
- document.querySelector('#explore .tag').textContent=n?'Aura Club · 18+':'Территория курорта'
- document.querySelector('#explore h2').textContent=n?'Вечер в клубе':'Отдых в своём ритме'
+ document.querySelector('#explore .tag').textContent=n?'Вечерняя программа · 18+':'Территория курорта'
+ document.querySelector('#explore h2').textContent=n?'Два зала на выбор':'Отдых в своём ритме'
  document.querySelector('#rates .tag').textContent=n?'Планирование вечера':'Планирование поездки'
  document.querySelector('#rates h2').textContent=n?'Вход и развлечения':'Стоимость отдыха'
- $('pricePlan').textContent=n?'Спланировать вечер ↗︎':'Спланировать поездку ↗︎'
+ $('pricePlan').textContent=n?'Рассчитать вход в клуб ↗︎':'Спланировать поездку ↗︎'
 }
 mode(false)

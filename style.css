@@ -178,3 +178,5 @@ dialog img{max-height:42svh;object-fit:cover}
 .inner .card{aspect-ratio:1.3}
 @media(min-width:761px){.inner .cards{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.layout{grid-template-columns:1fr;gap:25px}.facts{display:grid;grid-template-columns:1fr 1fr}.gallery{gap:12px}.gallery button{flex-direction:column;font-size:14px}.gallery img{width:100%;max-width:84px}.inner h1{font-size:10vw}.layout aside{position:static}.inner .intro{justify-content:end}}
+
+#content .line{flex-wrap:wrap}#content .line>b{margin-left:auto}

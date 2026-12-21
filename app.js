@@ -36,18 +36,6 @@ $('prev').onclick=()=>photo(-1)
 $('next').onclick=()=>photo(1)
 $('burger').onclick=()=>$('burger').setAttribute('aria-expanded',$('menu').classList.toggle('open'))
 $('menu').onclick=()=>{if($('menu').classList.contains('open'))$('burger').click()}
-const info={
- sport:['На свежем воздухе','Террасы и спортплощадка','2.webp','Прогуляйтесь по террасам или позанимайтесь на открытой площадке у берега.','Входит в проживание и дневной визит.','visit'],
- stay:['Домики','16 коттеджей · до 6 гостей','cabin.webp','Две группы домов стоят по сторонам от аквапарка. В каждом коттедже 70 м². Начните утро с завтрака, а затем отправляйтесь к воде всей семьёй.','19 900 ₽ за ночь с завтраком и аквапарком. Лазертаг включён с 14 лет.','stay'],
- water:['Аквапарк','Горки, бассейны и сауны','pool.webp','Для малышей предусмотрены мелкие детские бассейны. Для взрослых — водные горки, бассейн с солёной водой, гидромассаж и сауны.','Посещение аквапарка входит в стоимость проживания.','visit'],
- coast:['Пляж','Шезлонги и спорт у моря','beach.webp','После бассейна спуститесь к песчаному берегу. У воды можно провести день на шезлонге или заглянуть на открытую тренировочную площадку. Изображение показывает комплекс со стороны берега.','Входит в проживание и дневной визит.','visit'],
- food:['Кафе у воды','Завтрак для гостей домиков','cafe.webp','Завтрак для каждого проживающего включён в стоимость дома. Загляните в кафе на обед или закажите ужин в домик.','Обед, ужин, доставка и напитки оплачиваются отдельно.','stay'],
- club:['Aura Club','Музыка · Танцы · Вечеринки','club.webp','Встречайтесь с друзьями у сцены и танцуйте под вечерний DJ-сет.','Танцпол и музыкальная программа входят в проживание. Пропуск на шоу не требуется.','party'],
- lounge:['Aura Lounge','Караоке · Бар · Игровая зона','bar.webp','В игровой зоне — автоматы без денежных ставок и лазертаг с 14 лет. Оба развлечения включены в проживание.','Караоке-комната — 1 500 ₽ за час на компанию. Бар доступен с 18 лет, напитки оплачиваются по меню.','party'],
- noir:['Aura Noir','Вечернее шоу · 18+','noir.webp','Камерное стриптиз-шоу в отдельном зале клуба. В программе есть номера с обнажением.','Пропуск от 1 200 ₽ за вечер с человека. VIP включает отдельный столик. Приватные танцы оплачиваются отдельно.<p class="warning">Оплата не даёт права на прикосновения. Любой физический контакт возможен только с явного согласия артиста.</p>','party'],
- laser:['Лазертаг','Командная игра · 14+','laser.webp','Соберите команду и пройдите инструктаж перед игрой в лабиринте. Участвовать можно с 14 лет.','Входит в проживание. При дневном визите — 990 ₽ за игру с человека.','visit'],
- casino:['Aura Casino','Рулетка · Покер · Блэкджек','casino.webp','Отдельный зал с игровыми столами и денежными автоматами. Для постояльцев от 18 лет вход свободный, клубный билет не нужен.','<p class="warning">18+ · Игра на реальные деньги. Возможна потеря всей ставки и развитие зависимости. На сайте ставки не принимаются.</p>','party']
-}
 function mode(n){
   const changing=n!==dark
   dark=n;slide=positions[Number(n)]
@@ -64,7 +52,7 @@ function mode(n){
   photo()
   $('cards').innerHTML=(n?zones:['stay','water','coast','food','laser','sport']).map(k=>{
     const [title,sub,file]=info[k]
-    return '<button class="card" data-id="'+k+'"><img loading="lazy" alt="" src="'+src(file)+'"><strong>'+title+'</strong><small>'+sub+'</small>'+(n?'<span class="badge">'+badges[k]+'</span>':'')+'</button>'
+    return '<a class="card" href="'+k+'.html"><img loading="lazy" alt="" src="'+src(file)+'"><strong>'+title+'</strong><small>'+sub+'</small>'+(n?'<span class="badge">'+badges[k]+'</span>':'')+'</a>'
   }).join('')
 }
 
@@ -76,28 +64,9 @@ function show(html){
  $('close').focus()
 }
 $('close').onclick=()=>$('modal').close()
-function detail(k){
- let [title,sub,file,text,rate,kind]=info[k]
- if(dark&&k==='laser')rate='Игра включена в проживание. Возраст участников — от 14 лет.'
- show('<img src="'+src(file)+'" alt=""><h2 id="heading">'+title+'</h2><b>'+sub+'</b><p>'+text+'</p>'+rate+
- (k==='lounge'?'<p><button id="arena">Лазертаг 14+ ↗︎</button> · <button id="drinks">Бар 18+ ↗︎</button></p>':'')+
- '<button id="choose" class="cta">'+(dark?(['casino','club','laser'].includes(k)?'Понятно':'Рассчитать стоимость'):kind==='visit'?'Выбрать дневной визит':'Выбрать проживание')+'</button>')
- if(k==='lounge'){
-   $('arena').onclick=()=>detail('laser')
-   $('drinks').onclick=()=>ageGate('bar',()=>show('<h2 id="heading">Бар · 18+</h2><p>Коктейли и напитки для совершеннолетних постояльцев. Оплата по меню.</p><button class="cta" id="back">В Aura Lounge</button>'))
- }
- $('choose').onclick=()=>{
-  $('modal').close()
-  if(dark){if(k==='noir'||k==='lounge')eveningPlan(k);return}
-  if(!dark) type.value=kind
-  update();location.hash='top';$('start').focus({preventScroll:true})
- }
-}
 document.addEventListener('click',e=>{
- const a=e.target.closest('a,button')
- if(!a)return
- const k=a.dataset.id||a.hash?.slice(1)
- if(Object.hasOwn(info,k)&&dark===(info[k][5]==='party')){e.preventDefault();if(dark&&k!=='lounge')ageGate(k,()=>detail(k));else detail(k)}
+ const k=e.target.closest('[data-id]')?.dataset.id
+ if(Object.hasOwn(info,k))location.href=k+'.html'
 })
 const places=[
  ['Домики',13,56,'Два ряда коттеджей по обе стороны от главного здания.','stay'],
@@ -109,7 +78,7 @@ const places=[
 function place(idx){
  document.querySelectorAll('#map [data-i]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.i)===idx))
  const [name,,,text,k]=places[idx]
- $('place').innerHTML='<b>'+name+'.</b> '+text+(k?' <a href="#'+k+'"><u>Подробнее ↗︎</u></a>':'')
+ $('place').innerHTML='<b>'+name+'.</b> '+text+(k?' <a href="'+k+'.html"><u>Подробнее ↗︎</u></a>':'')
 }
 for(const id of ['pins','places']){
  $(id).innerHTML=places.map(([name,x,y],i)=>'<button data-i="'+i+'" aria-label="'+name+'" style="left:'+x+'%;top:'+y+'%">'+(i+1)+(id==='pins'?'':' · '+name)+'</button>').join('')
@@ -145,7 +114,7 @@ $('guests').onclick=()=>{
    update();$('modal').close()
  }
 }
-$('pricePlan').onclick=()=>{if(dark)return eveningPlan('lounge');location.hash='top';type.focus({preventScroll:true})}
+$('pricePlan').onclick=()=>{if(dark)return eveningPlan('lounge');document.querySelector('.booking').scrollIntoView({block:'center'});type.focus({preventScroll:true})}
 $('plan').onclick=()=>{
  const stay=type.value==='stay'
  if(!start.reportValidity()||(stay&&!end.reportValidity()))return
@@ -178,7 +147,6 @@ function ageGate(k,proceed){
  $('decline').onclick=()=>$('modal').close()
  $('accept').onclick=proceed
 }
-$('content').addEventListener('click',e=>{if(e.target.id==='back')detail('lounge')})
 $('day').onclick=()=>{if(dark)mode(false)}
 
 $('original').onclick=()=>{
@@ -200,7 +168,7 @@ const icons=[
 'M16 2C19 7 29 12 29 18C29 26 20 26 16 21C12 26 3 26 3 18C3 12 13 7 16 2ZM16 21L12 29H20Z'
 ]
 $('shortcuts').innerHTML=zones.map((k,i)=>'<button data-id="'+k+'"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="'+icons[i]+'"/></svg>'+info[k][0]+'</button>').join('')
-const menus=[$('menu').innerHTML,zones.map(k=>'<a href="#'+k+'">'+info[k][0].slice(5)+'</a>').join('')+'<a href="#rates">Цены</a>']
+const menus=[$('menu').innerHTML,zones.map(k=>'<a href="'+k+'.html">'+info[k][0].slice(5)+'</a>').join('')+'<a href="#rates">Цены</a>']
 const passes={
  one:['1 вечер',1200],three:['3 вечера',2900],week:['7 вечеров',5900],
  vip:['VIP · 1 вечер',4900],vipweek:['VIP · 7 вечеров',14900]
@@ -228,7 +196,13 @@ function renderSection(n){
  document.querySelector('#rates h2').textContent=n?'Вход и развлечения':'Стоимость отдыха'
  $('pricePlan').textContent=n?'Рассчитать расходы ↗︎':'Спланировать поездку ↗︎'
 }
-update();mode(false)
+const query=new URLSearchParams(location.search)
+if(['visit','stay'].includes(query.get('booking')))type.value=query.get('booking')
+update();mode(query.has('evening'))
+if(query.has('booking')) $('pricePlan').click()
+if(query.has('show'))ageGate('noir',()=>eveningPlan('noir'))
+if(query.has('cost')) eveningPlan('lounge')
+
 
 function eveningPlan(zone,hours=0){
  const noir=zone==='noir'

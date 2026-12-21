@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><title>Aura Resort — семейный курорт в Приморье</title>
 <meta name="description" content="Учебный проект курорта на побережье Приморья. Семейный отдых у моря.">
-<link rel="stylesheet" href="style.css?v=8"><script defer src="app.js?v=8"></script></head>
+<link rel="stylesheet" href="style.css?v=9"><script defer src="catalog.js?v=9"></script><script defer src="app.js?v=9"></script></head>
 <body>
 <header id="top">
 <div id="sky"></div>
@@ -10,7 +10,7 @@
 <a href="#top" class="logo" aria-label="Aura Resort">
 <svg width="64" height="48" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 28a22 22 0 0 1 44 0M16 27a16 16 0 0 1 32 0M22 26a10 10 0 0 1 20 0M2 32Q17 26 32 32T62 32M7 37Q17 32 32 37T57 37M15 42Q22 39 32 42T49 42"/></svg>
 <span>AURA<small>RESORT</small></span></a>
-<nav id="menu"><a href="#stay">Домики</a><a href="#water">Аквапарк</a><a href="#laser">Лазертаг</a><a href="#map">Карта</a><a href="#rates">Цены</a></nav>
+<nav id="menu"><a href="stay.html">Проживание</a><a href="water.html">Аквапарк</a><a href="food.html">Кафе</a><a href="activities.html">Досуг</a><a href="#map">Карта</a><a href="#rates">Цены</a></nav>
 <div class="switch"><button id="day" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>День</button><button id="night" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>Вечер</button></div>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">☰</button></div>
 <div class="intro wrap"><div id="copy"></div>
@@ -31,7 +31,7 @@
 <div class="map"><img id="aerial" loading="lazy" src="images/plan.webp" alt="В центре аквапарк, по обе стороны от него коттеджи"><div id="pins"></div></div>
 <div id="places"></div><p id="place" aria-live="polite"></p></section>
 <section id="rates"><p class="tag">Планирование поездки</p><h2>Стоимость отдыха</h2>
-<div id="dayRates"><details open><summary>Коттедж с завтраком <strong>19 900 ₽ / ночь</strong></summary>До шести гостей в одном доме. В стоимость входят завтраки, аквапарк, сауны, пляж с шезлонгами, спортивные площадки, парковка. Лазертаг входит в стоимость для гостей от 14 лет. Обед, ужин, доставка и напитки оплачиваются отдельно.</details>
+<div id="dayRates"><p><a href="offers.html"><u>Сравнить дневной визит и проживание →</u></a></p><details open><summary>Коттедж с завтраком <strong>19 900 ₽ / ночь</strong></summary>До шести гостей в одном доме. В стоимость входят завтраки, аквапарк, сауны, пляж с шезлонгами, спортивные площадки, парковка. Лазертаг входит в стоимость для гостей от 14 лет. Обед, ужин, доставка и напитки оплачиваются отдельно.</details>
 <details><summary>Дневной визит <strong>от 1 490 ₽</strong></summary>Дети до 18 лет — 1 490 ₽, взрослые — 2 990 ₽. Включены аквапарк, пляж и спортивные площадки. Питание и лазертаг оплачиваются отдельно.</details>
 <details><summary>Лазертаг 14+ <strong>990 ₽</strong></summary>Для проживающих игра включена в стоимость. При визите на день — 990 ₽ за одну игру с человека. Играть можно с 14 лет.</details></div>
 <div id="nightRates" hidden>
@@ -45,4 +45,5 @@
 <footer><div class="wrap"><span id="brand">AURA RESORT</span> · Приморье <a href="#top">Наверх ↑</a><p>Учебный архитектурный проект. Часть иллюстраций создана с помощью ИИ на основе авторских рендеров. Цены демонстрационные. Бронирование и оплата недоступны.</p></div></footer>
 <dialog id="modal" aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><div id="content"></div></dialog>
 </body></html>
+
 

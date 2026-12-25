@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><title>Aura Resort — семейный курорт в Приморье</title>
 <meta name="description" content="Учебный проект курорта на побережье Приморья. Семейный отдых у моря.">
-<link rel="stylesheet" href="style.css?v=10"><script defer src="catalog.js?v=10"></script><script defer src="app.js?v=10"></script></head>
+<link rel="stylesheet" href="style.css?v=11"><script defer src="catalog.js?v=11"></script><script defer src="app.js?v=11"></script><script defer src="help.js"></script></head>
 <body>
 <header id="top">
 <div id="sky"></div>
@@ -24,14 +24,14 @@
 </header>
 <main class="wrap">
 <section id="explore"><p class="tag">Территория курорта</p><h2>Отдых в своём ритме</h2><p id="restriction" hidden>Вечерняя программа доступна постояльцам курорта. Общий вход включён в проживание. Для каждого зала указаны возраст и условия посещения.</p>
-<div class="cards" id="cards"></div>
+<div class="cards" id="cards"></div><a id="familyLink" href="family.html"><img src="images/beach.webp" alt=""><span>Семейная программа →<small>Игры с аниматором, экотропа и вечер у костра</small></span></a>
 </section>
 <section id="map"><p class="tag">Схема территории</p><h2>Карта курорта</h2>
 <button id="original" aria-pressed="false">Показать исходный генплан</button>
 <div class="map"><img id="aerial" loading="lazy" src="images/plan.webp" alt="В центре аквапарк, по обе стороны от него коттеджи"><div id="pins"></div></div>
 <div id="places"></div><p id="place" aria-live="polite"></p></section>
 <section id="rates"><p class="tag">Планирование поездки</p><h2>Стоимость отдыха</h2>
-<div id="dayRates"><p><a href="offers.html"><u>Сравнить дневной визит и проживание →</u></a></p><details open><summary>Коттедж с завтраком <strong>от 11 900 ₽</strong></summary>За ночь в одном доме с завтраком для 1–2 гостей — 11 900 ₽, для 3–4 — 15 900 ₽, для 5–6 — 18 900 ₽. Дети учитываются в числе гостей.<p>Скидка на весь срок от 3 ночей — 5%, от 7 — 15%, от 14 — 20%, от 30 — 30%. Применяется одна, самая большая скидка.</p> В стоимость входят завтраки, аквапарк, сауны, пляж с шезлонгами, спортивные площадки, парковка. Лазертаг входит в стоимость для гостей от 14 лет. Обед, ужин, доставка и напитки оплачиваются отдельно.</details>
+<div id="dayRates"><p><a href="offers.html"><u>Тарифы, скидки и льготы →</u></a></p><details open><summary>Коттедж с завтраком <strong>от 11 900 ₽</strong></summary>За ночь в одном доме с завтраком для 1–2 гостей — 11 900 ₽, для 3–4 — 15 900 ₽, для 5–6 — 18 900 ₽. Дети учитываются в числе гостей.<p>Скидка на весь срок от 3 ночей — 5%, от 7 — 15%, от 14 — 20%, от 30 — 30%. Применяется одна, самая большая скидка.</p> В стоимость входят завтраки, аквапарк, сауны, пляж с шезлонгами, спортивные площадки, парковка. Лазертаг входит в стоимость для гостей от 14 лет. Обед, ужин, доставка и напитки оплачиваются отдельно.</details>
 <details><summary>Дневной визит <strong>от 1 490 ₽</strong></summary>Дети до 18 лет — 1 490 ₽, взрослые — 2 990 ₽. Включены аквапарк, пляж и спортивные площадки. Питание и лазертаг оплачиваются отдельно.</details>
 <details><summary>Лазертаг 14+ <strong>990 ₽</strong></summary>Для проживающих игра включена в стоимость. При визите на день — 990 ₽ за одну игру с человека. Играть можно с 14 лет.</details></div>
 <div id="nightRates" hidden>
@@ -42,7 +42,7 @@
 </div>
 <button class="cta" id="pricePlan">Спланировать поездку ↗︎</button></section>
 </main>
-<footer><div class="wrap"><span id="brand">AURA RESORT</span> · Приморье <a href="#top">Наверх ↑</a><p>Учебный архитектурный проект. Часть иллюстраций создана с помощью ИИ на основе авторских рендеров. Цены демонстрационные. Бронирование и оплата недоступны.</p></div></footer>
+<footer><div class="wrap"><div class="contacts"><div><p class="tag">Контакты · Учебный проект</p><strong>Приморский край, бухта Аура, ул. Морская, 1</strong><p>+7 (000) 000-00-00 · Адрес и телефон вымышлены</p></div><button class="cta" id="askAura">Чат с Aura · демо</button></div><span id="brand">AURA RESORT</span> · Приморье <a href="#top">Наверх ↑</a><p>Учебный архитектурный проект. Часть иллюстраций создана с помощью ИИ на основе авторских рендеров. Цены демонстрационные. Бронирование и оплата недоступны.</p></div></footer>
 <dialog id="modal" aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><div id="content"></div></dialog>
 </body></html>
 

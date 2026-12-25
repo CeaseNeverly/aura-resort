@@ -137,19 +137,32 @@ $('plan').onclick=()=>{
  }else subtotal=2990*adults+1490*(teens+kids)
  const discount=stay?([[30,30],[14,20],[7,15],[3,5]].find(([min])=>nights>=min)?.[1]??0):0
  const savings=Math.round(subtotal*discount/100)
- const base=subtotal-savings
+
  const row=(t,v)=>'<div class="line">'+t+'<b>'+money(v)+'</b></div>'
  const included=stay?'Включены завтраки, аквапарк, пляж, сауны, спортплощадки и парковка.':'Аквапарк, пляж и спортплощадки включены.'
  const extras=stay?'Обед, ужин и доставка оплачиваются отдельно.':'Питание оплачивается отдельно.'
  show('<div class="tag">'+$('brand').textContent+'</div><h2 id="heading">'+(dark?'План вечера':'План поездки')+'</h2>'+date(start)+(stay?' — '+date(end):'')+' · '+$('count').textContent+
  (stay?lines.map(({qty,count,price})=>row(qty+' дом. × '+nights+' ноч. × '+money(price)+' ('+count+' чел. на дом)',qty*nights*price)).join(''):'')+
- (stay?'':row('Дневной визит',base))+(savings?row('Скидка за длительность · '+discount+'%',-savings):'')+'<p>'+included+'</p><form id="calc">'+
+ (stay?'':row('Дневной визит',subtotal))+'<p>'+included+'</p><form id="calc">'+
  (dark?'':numberField('players',stay?'Лазертаг 14+ · включён':'Лазертаг 14+ · 990 ₽ с игрока',0,adults+teens))+
  '<div id="sum" aria-live="polite"></div><small>'+extras+' Это расчёт стоимости, не билет.</small><button class="cta">Печать / Сохранить PDF</button></form>')
  const players=$('players')
+ const benefits=document.createElement('details')
+ benefits.id='discounts'
+ benefits.innerHTML='<summary>Льготы и скидки</summary>'+numberField('eligible','Студенты и пенсионеры · 10%',0,adults)+(kids+teens?numberField('wards','Дети под опекой · 20%',0,kids+teens):'')+'<label class="line">Многодетная семья · 15%<input type="checkbox" id="largeFamily"></label><small>Укажите число льготников. Персональные скидки действуют на их билеты или равные доли проживания. Семейная скидка действует на всю группу. Выбираем наибольшую экономию с учётом срока поездки.</small>'
+ $('calc').prepend(benefits)
+ benefits.addEventListener('invalid',()=>benefits.open=true,true)
  function total(){
    const game=players&&!stay?990*Number(players.value):0
-   $('sum').innerHTML=players&&!players.validity.valid?'Укажите целое число от 0 до '+(adults+teens)+'.':(game?row('Лазертаг',game):'')+row('Итого',base+game)
+   if(![...benefits.querySelectorAll('input')].every(el=>el.validity.valid)){
+     $('sum').textContent='Проверьте число льготников в каждой категории.'
+     return
+   }
+   const personal=Math.round(+$('eligible').value*(stay?subtotal/guests:2990)*.1+Number($('wards')?.value||0)*(stay?subtotal/guests:1490)*.2)
+   const family=$('largeFamily').checked?Math.round(subtotal*.15):0
+   const best=Math.max(savings,personal,family)
+   const label=best===savings?'За длительность · '+discount+'%':best===family?'Семейная скидка · 15%':'Персональные льготы'
+   $('sum').innerHTML=players&&!players.validity.valid?'Укажите целое число от 0 до '+(adults+teens)+'.':(best?row(label,-best):'')+(game?row('Лазертаг',game):'')+row('Итого',subtotal-best+game)
  }
  $('calc').oninput=total
  $('calc').onsubmit=e=>{e.preventDefault();window.print()}
@@ -196,7 +209,7 @@ function renderSection(n){
  if($('menu').classList.contains('open'))$('burger').click()
  $('menu').innerHTML=menus[active]
 
- $('map').hidden=n
+ $('map').hidden=n; $('familyLink').hidden=n
 
  $('restriction').hidden=!n
  $('dayRates').hidden=n

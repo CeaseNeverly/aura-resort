@@ -54,11 +54,11 @@ for(const [id,[heading,photos,rows,related]] of Object.entries(pages)){
  const facts=stay?'<div class="facts"><div>70 м²<small>Площадь дома</small></div><div>До 6 гостей<small>В одном коттедже</small></div><div>от 11 900 ₽<small>За ночь до скидки</small></div><div>Завтрак<small>Включён для всех</small></div></div>':''
  const gallery=photos.length>1?'<div class="gallery">'+photos.map((pic,i)=>'<button data-file="'+pic+'" aria-pressed="'+(i===0)+'"><img src="images/'+pic+'.webp" alt="">'+(stay?['Фасад','Гостиная','Спальня'][i]:'Вид 0'+(i+1))+'</button>').join('')+'</div>':''
  const program=[
- ['beach','Песчаный пляж у воды','Утро · 3–5 лет','Игры с аниматором',0],
- ['9','Открытые террасы главного корпуса','Утро · Взрослые','Йога и «Здоровая спина»',1],
- ['cabin','Лес у коттеджей','День · 6–12 лет','Юные следопыты',2],
- ['2','Дорожки между корпусом и коттеджами','После обеда · Вся семья','Экотропа и велопрогулка',3],
- ['cafe','Кафе у воды для встреч в дождливый вечер','Вечер · Вся семья','Истории у костра',5]
+ ['family-sand','Песочный замок и узор из камешков на пляже','Утро · 3–5 лет','Игры с аниматором',0],
+ ['family-yoga','Коврики для йоги на террасе у воды','Утро · Взрослые','Йога и «Здоровая спина»',1],
+ ['family-trail','Карта экотропы, компас и листья у коттеджа','День · 6–12 лет','Юные следопыты',2],
+ ['family-bikes','Велосипеды на дорожке у курорта','После обеда · Вся семья','Экотропа и велопрогулка',3],
+ ['family-fire','Костёр и скамейки с пледами у коттеджей','Вечер · Вся семья','Истории у костра',5]
  ]
  const family='<section class="familyIntro"><p class="tag">Досуг на курорте</p><h2>Пять идей для семейного дня</h2><p>Выберите занятие по возрасту или проведите целый день вместе. Дети участвуют со взрослым. Программа примерная и зависит от погоды.</p></section>'+program.map(([pic,alt,when,t,i])=>'<section class="familyRow"><img loading="lazy" src="images/'+pic+'.webp" alt="'+alt+'"><div><p class="tag">'+when+'</p><h2>'+t+'</h2><p>'+pages.activities[2][i][1]+'</p></div></section>').join('')+'<p class="familyLinks"><a class="cta" href="index.html?booking=visit">Рассчитать дневной визит</a><a href="offers.html"><u>Тарифы и льготы →</u></a></p>'
  const body=`<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} — Aura Resort</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css?v=11"><script defer src="help.js"></script><script defer src="page.js"></script></head>

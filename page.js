@@ -1,9 +1,4 @@
 const byId=id=>document.getElementById(id)
-if(byId('accept'))byId('accept').onclick=()=>{
- document.querySelector('.guard').remove()
- byId('view').hidden=false
- byId('day').focus({preventScroll:true})
-}
 byId('burger').onclick=()=>byId('burger').setAttribute('aria-expanded',byId('menu').classList.toggle('open'))
 for(const id of ['day','night'])byId(id).onclick=()=>location.href=id==='night'?'index.html?evening=1':'index.html'
 document.querySelectorAll('[data-file]').forEach(button=>button.onclick=()=>{

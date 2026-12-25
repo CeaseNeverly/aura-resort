@@ -47,7 +47,7 @@ function mode(n){
   $('day').setAttribute('aria-pressed',!n)
   $('night').setAttribute('aria-pressed',n)
   $('copy').innerHTML=n?
-   '<div class="tag">Только для постояльцев · 18+</div><h1>Ваш вечер<br><i>в Aura</i></h1><a href="#explore">Выбрать формат <span>↗︎</span></a>':
+   '<div class="tag">Курорт 18+ · Только для постояльцев</div><h1>Ваш вечер<br><i>в Aura</i></h1><a href="#explore">Выбрать формат <span>↗︎</span></a>':
    '<div class="tag">Курорт 18+ · Приморье</div><h1>Дом у моря.<br><i>День у воды.</i></h1><a href="#explore">О курорте <span>↓</span></a>'
   photo()
   $('cards').innerHTML=(n?zones:['stay','water','coast','food','laser','sport']).map(k=>{
@@ -95,7 +95,7 @@ let adults=2
 function update(){
  $('leave').hidden=type.value!=='stay'
  $('dateText').textContent=dark?'Первый вечер':type.value==='stay'?'Заезд':'Дата визита'
- $('count').textContent=adults+' взр. · 18+'
+ $('count').textContent=adults+' чел.'
  if(start.value)end.min=plus(start.value,1)
 }
 start.onchange=()=>{update();if(end.value<end.min)end.value=end.min}
@@ -104,8 +104,7 @@ function numberField(id,label,value,max,min=0){
  return '<label class="line">'+label+'<input type="number" required id="'+id+'" min="'+min+'" max="'+max+'" value="'+value+'"></label>'
 }
 $('guests').onclick=()=>{
- show('<h2 id="heading">'+(dark?'Гости клуба':'Кто едет?')+'</h2><form id="group">'+numberField('adults','Взрослые',adults,dark?200:96,1)+
- '<p>На всей территории курорта принимаем только гостей от 18 лет.</p>'+
+ show('<h2 id="heading">'+(dark?'Гости клуба':'Кто едет?')+'</h2><form id="group">'+numberField('adults','Количество гостей',adults,dark?200:96,1)+
  '<button class="cta">Готово</button></form>')
  $('group').onsubmit=e=>{
    e.preventDefault()
@@ -143,7 +142,7 @@ $('plan').onclick=()=>{
  show('<div class="tag">'+$('brand').textContent+'</div><h2 id="heading">'+(dark?'План вечера':'План поездки')+'</h2>'+date(start)+(stay?' — '+date(end):'')+' · '+$('count').textContent+
  (stay?lines.map(({qty,count,price})=>row(qty+' дом. × '+nights+' ноч. × '+money(price)+' ('+count+' чел. на дом)',qty*nights*price)).join(''):'')+
  (stay?'':row('Дневной визит',subtotal))+'<p>'+included+'</p><form id="calc">'+
- (dark?'':numberField('players',stay?'Лазертаг 18+ · включён':'Лазертаг 18+ · 990 ₽ с игрока',0,adults))+
+ (dark?'':numberField('players',stay?'Лазертаг · включён':'Лазертаг · 990 ₽ с игрока',0,adults))+
  '<div id="sum" aria-live="polite"></div><small>'+extras+' Это расчёт стоимости, не билет.</small><button class="cta">Печать / Сохранить PDF</button></form>')
  const players=$('players')
  const benefits=document.createElement('details')
@@ -167,12 +166,6 @@ $('plan').onclick=()=>{
  total()
 }
 $('night').onclick=()=>{if(!dark)mode(true)}
-function ageGate(k,proceed){
- const message={club:'Танцпол и DJ-сеты доступны совершеннолетним постояльцам.',bar:'Бар доступен совершеннолетним постояльцам.',casino:'Азартные игры связаны с риском потери денег и развития зависимости.',noir:'В разделе описано шоу для взрослых с обнажением.'}
- show('<div class="age"><span>18+</span><h2 id="heading">'+(info[k]?.[0]||'Бар')+'</h2><p>'+message[k]+'</p><p>Только для гостей Aura Resort от 18 лет.</p><button class="cta" id="accept">Мне есть 18 лет</button><button id="decline">Вернуться к разделам</button></div>')
- $('decline').onclick=()=>$('modal').close()
- $('accept').onclick=proceed
-}
 $('day').onclick=()=>{if(dark)mode(false)}
 
 $('original').onclick=()=>{
@@ -186,7 +179,7 @@ $('original').onclick=()=>{
 }
 
 const zones=['club','lounge','noir','casino']
-const badges={club:'18+ · Включено',lounge:'Вход включён',noir:'18+ · от 1 200 ₽',casino:'18+ · Вход включён'}
+const badges={club:'Включено',lounge:'Вход включён',noir:'от 1 200 ₽',casino:'Вход включён'}
 const icons=[
 'M8 24V8L26 4V20M8 13L26 9M8 24a4 3 0 1 1-8 0 4 3 0 1 1 8 0M26 20a4 3 0 1 1-8 0 4 3 0 1 1 8 0',
 'M3 7H29L16 20ZM16 20V28M9 28H23M8 12H24M19 11L27 2',
@@ -209,7 +202,7 @@ function renderSection(n){
 
  $('map').hidden=n; $('dayGuide').hidden=n
 
- $('restriction').hidden=false; $('restriction').textContent=n?'Вечерняя программа открыта только для постояльцев от 18 лет. Вход на танцпол включён в проживание.':'Весь курорт открыт только для гостей от 18 лет. Это правило действует и при дневном визите, и при проживании.'
+ $('restriction').hidden=false; $('restriction').textContent=n?'Вечерняя программа открыта только для постояльцев. Вход на танцпол включён в проживание.':'На всей территории курорта действует единое правило — вход с 18 лет.'
  $('dayRates').hidden=n
  $('nightRates').hidden=!n
  $('brand').textContent=n?'AURA NIGHT':'AURA RESORT'
@@ -226,20 +219,19 @@ const query=new URLSearchParams(location.search)
 if(['visit','stay'].includes(query.get('booking')))type.value=query.get('booking')
 update();mode(query.has('evening'))
 if(query.has('booking')) $('pricePlan').click()
-if(query.has('show'))ageGate('noir',()=>eveningPlan('noir'))
+if(query.has('show'))eveningPlan('noir')
 if(query.has('cost')) eveningPlan('lounge')
 
 
 function eveningPlan(zone,hours=0){
  const noir=zone==='noir'
  const choices=Object.entries(passes).map(([id,[name,price]])=>'<option value="'+id+'">'+name+' · '+money(price)+'</option>').join('')
- const showFields=noir?'<label>Пропуск Aura Noir · 18+<select id="ticket">'+choices+'</select></label>'+numberField('people','Зрители 18+',1,200):'<button type="button" id="addShow">Добавить Aura Noir · 18+ ↗︎</button>'
- show('<div class="tag">Aura Night</div><h2 id="heading">Расходы на вечер</h2><p>Общий вход и танцпол включены в проживание. Лазертаг доступен с 18 лет без доплаты.</p><form id="evening">'+numberField('hours','Караоке · 1 500 ₽ за час',hours,24)+showFields+'<div class="line" aria-live="polite">Итого <b id="total"></b></div><small>Напитки и индивидуальные услуги в расчёт не входят. Это предварительная стоимость, не бронирование.</small><button class="cta">Печать / Сохранить PDF</button></form>')
+ const showFields=noir?'<p>Шоу включает номера с обнажением.</p><label>Пропуск Aura Noir<select id="ticket">'+choices+'</select></label>'+numberField('people','Зрители',1,200):'<button type="button" id="addShow">Добавить Aura Noir ↗︎</button>'
+ show('<div class="tag">Aura Night</div><h2 id="heading">Расходы на вечер</h2><p>Общий вход и танцпол включены в проживание. Лазертаг включён без доплаты.</p><form id="evening">'+numberField('hours','Караоке · 1 500 ₽ за час',hours,24)+showFields+'<div class="line" aria-live="polite">Итого <b id="total"></b></div><small>Напитки и индивидуальные услуги в расчёт не входят. Это предварительная стоимость, не бронирование.</small><button class="cta">Печать / Сохранить PDF</button></form>')
  if(!noir)$('addShow').onclick=()=>{
    if(!$('evening').reportValidity())return
    const h=+$('hours').value
-   ageGate('noir',()=>eveningPlan('noir',h))
-   $('decline').onclick=()=>eveningPlan('lounge',h)
+   eveningPlan('noir',h)
  }
  function sum(){
    const tickets=noir?passes[$('ticket').value][1]*Number($('people').value):0

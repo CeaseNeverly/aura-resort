@@ -196,7 +196,7 @@ const icons=[
 'M16 2C19 7 29 12 29 18C29 26 20 26 16 21C12 26 3 26 3 18C3 12 13 7 16 2ZM16 21L12 29H20Z'
 ]
 $('shortcuts').innerHTML=zones.map((k,i)=>'<button data-id="'+k+'"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="'+icons[i]+'"/></svg>'+info[k][0]+'</button>').join('')
-const menus=[$('menu').innerHTML,zones.map(k=>'<a href="'+k+'.html">'+info[k][0].slice(5)+'</a>').join('')+'<a href="#rates">Цены</a>']
+const menus=[$('menu').innerHTML,zones.map(k=>'<a href="'+k+'.html">'+info[k][0].slice(5)+'</a>').join('')+'<a href="#rates">Цены</a><a href="#contacts">Контакты</a>']
 const passes={
  one:['1 вечер',1200],three:['3 вечера',2900],week:['7 вечеров',5900],
  vip:['VIP · 1 вечер',4900],vipweek:['VIP · 7 вечеров',14900]

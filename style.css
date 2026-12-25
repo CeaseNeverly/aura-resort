@@ -202,3 +202,19 @@ dialog img{max-height:42svh;object-fit:cover}
 .familyRow img,#familyLink img{width:100%}
 .contacts .cta,.familyLinks .cta{width:100%;text-align:center}
 }
+#contacts{display:grid;grid-template-columns:1.55fr 1fr;align-items:start;gap:40px}
+#contacts h2{font-size:clamp(29px,3.3vw,54px);margin:14px 0}
+#contacts a{float:none}
+#contacts .tag{line-height:1.6}
+#contacts .cta{justify-content:center}
+#auraHelp [role=log]{max-height:30svh;overflow:auto;overflow-wrap:anywhere;padding:0 12px;border:0}
+#auraHelp [role=log] p{margin:8px 0;padding:10px 14px;border-radius:14px;background:var(--line);width:fit-content;max-width:94%}
+#auraHelp [role=log] .guestMsg{background:var(--accent);color:white;margin-left:auto}
+#auraHelp [role=log] a{display:block;text-decoration:underline;margin-top:8px}
+#auraHelp .topics{font-size:14px;margin:12px 0}
+#question{display:flex;gap:8px}
+#question input{flex:1;min-width:0;cursor:text;font-size:16px;padding:10px}
+#question button{color:white;background:var(--accent);border-radius:50%;width:44px;height:44px;font-size:24px}
+@media(max-width:760px){#contacts{grid-template-columns:1fr;gap:18px}#auraHelp .topics button{padding:6px 10px}}
+@media(min-width:1051px) and (max-width:1280px){nav{gap:12px;font-size:14px}}
+@media print{#contacts{display:none}}
